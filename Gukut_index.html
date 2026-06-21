@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gukut Nanfwang samuel - INS205</title>
+    <style>
+        /* Reset to remove default margins and padding */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* setting up the root variables for colors and fonts */
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #1e293b;
+            --background-color: #f0f4f8;
+            --text-color: #1e293b;
+        }
+
+        /* Basic body styling for font, background, and text color */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 2rem 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        /* centering h1 and adding distinctive styling */
+        h1 {
+            text-align: center;
+            font-size: 2.4rem;
+            color: #0f172a;
+            padding-bottom: 0.75rem;
+            margin-bottom: 2rem;
+            letter-spacing: -0.5px;
+        }
+
+        /* Section styling */
+        section {
+            margin-bottom: 2.5rem;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: #1e293b;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 0.8rem;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Email button customization */
+        .email-btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+        }
+
+        .email-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59,130,246,0.4);
+        }
+
+        .email-btn:active {
+            transform: scale(0.97);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container"> 
+        <h1>Gukut Static Web Application</h1>
+
+        <section>
+            <p>This new static page was built by Gukut Nanfwang Samuel</p>
+        </section>
+
+        <section>
+            <h2>About Me</h2>
+            <p><strong>Full Name:</strong> Gukut Nanfwang Samuel</p>
+            <p><strong>Department:</strong> Computer Science</p>
+            <p><strong>Matriculation Number:</strong> UJ/2024/NS/1119</p>
+            <p><strong>Level:</strong> 200 Level</p>
+        </section>
+
+        <section>
+            <h2>About This Page</h2>
+            <p>This static web application will be used for courses like INS205 and other courses related to web development</p>
+            <p>This web application was built using HTML and CSS</p>
+        </section>
+
+        <section>
+            <h2>Contact</h2>
+            <p>If you would like to reach me, please click the button below to send me an email and i will get to you as soon as possible.</p>
+            <a href="mailto:2024ns1119@unijos.edu.ng" id="send-btn" class="email-btn">Send Email</a>
+        </section>
+
+    </div>
+
+    <script>
+        /* -------------------------------------------------------
+           Matric-number → button colour
+           Replace the matric value below with your own number.
+           ------------------------------------------------------- */
+        const matric = "UJ/2024/NS/1119"; // <-- CHANGE THIS TO YOUR MAT. NO.
+
+        /* CHANGE NOTHING BEYOND THIS POINT - CHANGE NOTHING BEYOND THIS POINT */ 
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+            }
+            return hash;
+        }
+
+        // Normalise input
+        const normalised = matric.trim().toUpperCase();
+
+        // Map the hash to a hue value between 0 and 359 degrees
+        const hue = hashString(normalised) % 360;
+
+        // Build an HSL colour: fixed saturation & lightness, varying hue
+        const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+        // Apply the colour to the Send Email button
+        document.getElementById("send-btn").style.background = buttonColour;
+    </script>
+</body>
+</html>
